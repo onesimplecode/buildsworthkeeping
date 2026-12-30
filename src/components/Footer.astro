@@ -1,11 +1,14 @@
 ---
-import { CREDIT_NAME } from '../consts';
+import { CREDIT_NAME, LICENSE_NOTICE } from '../consts';
 
 const today = new Date();
 ---
 
 <footer>
 	&copy; {today.getFullYear()} {CREDIT_NAME}.
+	<p class="license-notice">
+		{LICENSE_NOTICE.before}<a href={LICENSE_NOTICE.url} rel="license">{LICENSE_NOTICE.name}</a>.
+	</p>
 </footer>
 <style>
 	footer {
@@ -13,5 +16,9 @@ const today = new Date();
 		background: linear-gradient(var(--gray-gradient)) no-repeat;
 		color: rgb(var(--gray));
 		text-align: center;
+	}
+	.license-notice {
+		margin: 0.5em 0 0 0;
+		font-size: 0.875rem;
 	}
 </style>
