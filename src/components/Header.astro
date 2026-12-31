@@ -1,8 +1,8 @@
 ---
-import { BUTTONDOWN_USERNAME, RECORD_PREFIX, SITE_TITLE } from '../consts';
+import { BUTTONDOWN_USERNAME, SITE_TITLE } from '../consts';
 import { url } from '../utils/url';
 
-// The home page shows the name as its title, so the header there has the badge alone.
+// The home page shows the name as its title, so the header there has the logo alone.
 const onHome = Astro.url.pathname === url('/');
 const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 ---
@@ -10,7 +10,7 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 <header>
 	<div class="bar wide">
 		<a class="name" href={url('/')}>
-			<span class="badge" aria-hidden="true">{RECORD_PREFIX}</span>
+			<img class="brand-mark" src={url('/favicon.svg')} width="36" height="36" alt="" />
 			<span class:list={{ 'sr-only': onHome }}>{SITE_TITLE}</span>
 		</a>
 		<nav aria-label="Main">
@@ -42,14 +42,11 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		text-decoration: none;
 		min-width: 0;
 	}
-	.badge {
-		padding: 4px 8px;
-		border-radius: 4px;
-		background: var(--teal);
-		color: var(--panel);
-		font-family: var(--font-mono);
-		font-size: 14px;
-		font-weight: 500;
+	.brand-mark {
+		display: block;
+		width: 36px;
+		height: 36px;
+		flex: none;
 	}
 	nav {
 		display: flex;
