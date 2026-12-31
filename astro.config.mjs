@@ -6,8 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://onesimplecode.github.io',
-	base: '/buildsworthkeeping',
+	site: 'https://buildsworthkeeping.com',
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		shikiConfig: { theme: 'github-light-high-contrast' },
