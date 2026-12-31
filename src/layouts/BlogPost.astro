@@ -35,7 +35,7 @@ const sections = headings.filter(({ depth, slug }) => depth === 2 && slug !== 'f
 			<h1>{title}</h1>
 			<p class="byline">By <a href={url('/#author')}>{CREDIT_NAME}</a> · {AUTHOR_ROLE}</p>
 			<div class="decision">
-				<p class="label">DECISION</p>
+				<p class="label">KEY TAKEAWAY</p>
 				<p class="idea">{decision}</p>
 			</div>
 			{sections.length >= 3 && (
