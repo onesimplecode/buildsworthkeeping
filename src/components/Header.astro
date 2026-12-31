@@ -15,7 +15,6 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		</a>
 		<nav aria-label="Main">
 			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Records</a>
-			<a href={url('/#about')}>About</a>
 			{BUTTONDOWN_USERNAME && <a class="subscribe" href="#subscribe">Subscribe</a>}
 		</nav>
 	</div>
