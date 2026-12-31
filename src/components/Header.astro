@@ -2,6 +2,8 @@
 import { BUTTONDOWN_USERNAME, RECORD_PREFIX, SITE_TITLE } from '../consts';
 import { url } from '../utils/url';
 
+// The home page shows the name as its title, so the header there has the badge alone.
+const onHome = Astro.url.pathname === url('/');
 const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 ---
 
@@ -9,7 +11,7 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 	<div class="bar wide">
 		<a class="name" href={url('/')}>
 			<span class="badge" aria-hidden="true">{RECORD_PREFIX}</span>
-			{SITE_TITLE}
+			<span class:list={{ 'sr-only': onHome }}>{SITE_TITLE}</span>
 		</a>
 		<nav aria-label="Main">
 			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Records</a>
