@@ -1,6 +1,7 @@
 ---
 import { FOOTER_LINKS, LICENSE_NOTICE } from '../consts';
 import { url } from '../utils/url';
+import FooterIcon from './FooterIcon.astro';
 ---
 
 <footer>
@@ -8,12 +9,14 @@ import { url } from '../utils/url';
 		<p>
 			{LICENSE_NOTICE.before}<a href={LICENSE_NOTICE.url} rel="license">{LICENSE_NOTICE.name}</a>.
 		</p>
-		<ul role="list">
-			{FOOTER_LINKS.map(({ label, href }) => (
-				<li><a href={href}>{label}</a></li>
-			))}
-			<li><a href={url('/rss.xml')}>RSS feed</a></li>
-		</ul>
+		<nav aria-label="Profiles and feed">
+			<ul role="list">
+				{FOOTER_LINKS.map(({ label, href, icon }) => (
+					<li><a href={href}><FooterIcon name={icon} />{label}</a></li>
+				))}
+				<li><a href={url('/rss.xml')}><FooterIcon name="rss" />RSS feed</a></li>
+			</ul>
+		</nav>
 	</div>
 </footer>
 <style>
@@ -27,6 +30,7 @@ import { url } from '../utils/url';
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
+		align-items: center;
 		gap: 8px 24px;
 		padding-block: 24px 36px;
 	}
@@ -39,18 +43,19 @@ import { url } from '../utils/url';
 	}
 	ul {
 		display: flex;
+		flex-wrap: wrap;
+		gap: 0 14px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	li + li {
-		margin-left: 20px;
-	}
 	li a {
 		display: inline-flex;
 		align-items: center;
+		gap: 6px;
 		min-width: 24px;
 		min-height: 44px;
 		line-height: 1.5;
+		white-space: nowrap;
 	}
 </style>
