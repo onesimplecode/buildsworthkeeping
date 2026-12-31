@@ -3,7 +3,7 @@
 export const SITE_TITLE = 'Builds Worth Keeping';
 export const SITE_DESCRIPTION = 'Practical thinking on AI, engineering and leadership';
 
-// The badge in the header, and the start of every record number (BWK-0001).
+// The start of every record number (BWK-0001).
 // Posts hold only the number, so changing this renames them all.
 export const RECORD_PREFIX = 'BWK';
 
