@@ -3,16 +3,19 @@ import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { AI_DISCLOSURE, AUTHOR_ROLE, CREDIT_NAME } from '../consts';
-import { readingTime, recordId } from '../utils/records';
+import { readingTime, recordId, topic } from '../utils/records';
+import { url } from '../utils/url';
 import '../styles/prose.css';
 import Page from './Page.astro';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
+	headings: { depth: number; slug: string; text: string }[];
 }
 
-const { post } = Astro.props;
-const { title, description, decision, pubDate, updatedDate, tags } = post.data;
+const { post, headings } = Astro.props;
+const { title, description, decision, pubDate, updatedDate } = post.data;
+const sections = headings.filter(({ depth, slug }) => depth === 2 && slug !== 'footnote-label');
 ---
 
 <Page title={title} description={description} type="article">
@@ -26,20 +29,35 @@ const { title, description, decision, pubDate, updatedDate, tags } = post.data;
 						updated: <FormattedDate date={updatedDate} />
 					</span>
 				)}
-				{tags[0] && <span>topic: {tags[0]}</span>}
+				{topic(post) && <span>topic: {topic(post)}</span>}
 				<span>read: {readingTime(post)}</span>
 			</div>
 			<h1>{title}</h1>
-			<p class="byline">By {CREDIT_NAME} · {AUTHOR_ROLE}</p>
+			<p class="byline">By <a href={url('/#author')}>{CREDIT_NAME}</a> · {AUTHOR_ROLE}</p>
 			<div class="decision">
 				<p class="label">DECISION</p>
 				<p class="idea">{decision}</p>
 			</div>
+			{sections.length >= 3 && (
+				<details class="contents">
+					<summary>On this page</summary>
+					<nav aria-label="Article contents">
+						<ul>
+							{sections.map(({ slug, text }) => (
+								<li><a href={`#${slug}`}>{text}</a></li>
+							))}
+						</ul>
+					</nav>
+				</details>
+			)}
 			<div class="prose">
 				<slot />
 			</div>
 			<p class="ai-disclosure">{AI_DISCLOSURE}</p>
 		</article>
+		<nav aria-label="More articles" class="article-end">
+			<a href={url('/blog/')}>← All articles</a>
+		</nav>
 		<Subscribe variant="band" />
 	</div>
 </Page>
@@ -80,6 +98,39 @@ const { title, description, decision, pubDate, updatedDate, tags } = post.data;
 	.byline {
 		color: var(--muted);
 		font-size: 15px;
+	}
+	.byline a {
+		font-weight: 600;
+		display: inline-flex;
+		align-items: center;
+		min-height: 24px;
+	}
+	.contents {
+		padding: 0 20px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		background: var(--panel);
+		font-size: 16px;
+	}
+	.contents summary {
+		padding-block: 12px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.contents ul {
+		margin: 0 0 16px;
+		padding-left: 20px;
+	}
+	.contents a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 32px;
+	}
+	.article-end a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 600;
 	}
 	.decision {
 		padding: 20px 24px;
