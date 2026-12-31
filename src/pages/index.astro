@@ -213,6 +213,25 @@ const link = featured && url(`/blog/${featured.id}/`);
 	.summary > .featured-label + .meta {
 		margin-top: 6px;
 	}
+	/* On desktop, the bio and signup start together. The larger mobile
+	   title keeps its existing spacing. */
+	@media (min-width: 851px) {
+		.home {
+			padding-top: 28px;
+		}
+		.hero {
+			align-items: flex-start;
+		}
+		.hero + :global(*) {
+			margin-top: 28px;
+		}
+		.hero > :global(.signup.card) {
+			padding: 16px;
+		}
+		.hero > :global(.signup.card form) {
+			gap: 8px;
+		}
+	}
 	@media (max-width: 850px) {
 		.home {
 			padding-top: 16px;
