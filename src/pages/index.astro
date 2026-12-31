@@ -18,8 +18,7 @@ const link = featured && url(`/blog/${featured.id}/`);
 				<h1>{SITE_TITLE}</h1>
 				<p class="tagline">{SITE_DESCRIPTION}</p>
 				<div class="author" id="author">
-					<p class="bio"><strong>{CREDIT_NAME}</strong>{BIO_AFTER_NAME}</p>
-					<a class="profile" href={LINKEDIN_PROFILE}>{CREDIT_NAME} on LinkedIn</a>
+					<p class="bio"><strong><a href={LINKEDIN_PROFILE} aria-label={`${CREDIT_NAME} on LinkedIn`}>{CREDIT_NAME}</a></strong>{BIO_AFTER_NAME}</p>
 				</div>
 				<p class="disclosure">{AI_DISCLOSURE}</p>
 			</div>
@@ -125,14 +124,6 @@ const link = featured && url(`/blog/${featured.id}/`);
 		scroll-margin-top: 24px;
 	}
 	.bio strong {
-		color: var(--ink);
-		font-weight: 600;
-	}
-	.profile {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		font-size: 16px;
 		font-weight: 600;
 	}
 	.disclosure {
@@ -140,7 +131,6 @@ const link = featured && url(`/blog/${featured.id}/`);
 		color: var(--muted);
 		font-size: 14px;
 		line-height: 1.6;
-		margin-top: 4px;
 	}
 	.featured {
 		display: flex;
