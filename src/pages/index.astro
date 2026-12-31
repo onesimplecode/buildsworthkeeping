@@ -15,7 +15,6 @@ const link = featured && url(`/blog/${featured.id}/`);
 	<div class="home wide">
 		<section class="hero">
 			<div class="intro">
-				<p class="comment" aria-hidden="true">// context · decision · data · takeaway</p>
 				<h1>{SITE_TITLE}</h1>
 				<p class="tagline">{SITE_DESCRIPTION}</p>
 				<p class="bio">{BIO} {AI_DISCLOSURE}</p>
@@ -100,11 +99,6 @@ const link = featured && url(`/blog/${featured.id}/`);
 	}
 	.home > :global(.band h2) {
 		font-size: 26px;
-	}
-	.comment {
-		color: var(--teal);
-		font-family: var(--font-mono);
-		font-size: 14px;
 	}
 	h1 {
 		font-size: clamp(34px, 5.2vw, 50px);
@@ -214,9 +208,6 @@ const link = featured && url(`/blog/${featured.id}/`);
 		}
 		.home > :global(* + *) {
 			margin-top: 40px;
-		}
-		.comment {
-			font-size: 13px;
 		}
 		.featured {
 			padding: 20px;
