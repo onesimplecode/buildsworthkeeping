@@ -5,6 +5,7 @@ import { url } from '../utils/url';
 // The home page shows the name as its title, so the header there has the logo alone.
 const onHome = Astro.url.pathname === url('/');
 const onRecords = Astro.url.pathname.startsWith(url('/blog'));
+const subscribeHref = onHome || onRecords ? '#subscribe' : url('/#subscribe');
 ---
 
 <header>
@@ -15,7 +16,7 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		</a>
 		<nav aria-label="Main">
 			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Articles</a>
-			{BUTTONDOWN_USERNAME && <a class="subscribe" href="#subscribe">Subscribe</a>}
+			{BUTTONDOWN_USERNAME && <a class="subscribe" href={subscribeHref}>Subscribe</a>}
 		</nav>
 	</div>
 </header>
