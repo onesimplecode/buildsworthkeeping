@@ -9,12 +9,13 @@ import FooterIcon from './FooterIcon.astro';
 		<p>
 			{LICENSE_NOTICE.before}<a href={LICENSE_NOTICE.url} rel="license">{LICENSE_NOTICE.name}</a>.
 		</p>
-		<nav aria-label="Profiles and feed">
+		<nav aria-label="Footer navigation">
 			<ul role="list">
 				{FOOTER_LINKS.map(({ label, href, icon }) => (
 					<li><a href={href}><FooterIcon name={icon} />{label}</a></li>
 				))}
 				<li><a href={url('/rss.xml')}><FooterIcon name="rss" />RSS feed</a></li>
+				<li><a href={url('/privacy/')}>Privacy</a></li>
 			</ul>
 		</nav>
 	</div>

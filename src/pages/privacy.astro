@@ -1,0 +1,48 @@
+---
+import { CREDIT_NAME, LINKEDIN_PROFILE, SITE_TITLE } from '../consts';
+import Page from '../layouts/Page.astro';
+import '../styles/prose.css';
+---
+
+<Page title={`Privacy | ${SITE_TITLE}`} description="How Builds Worth Keeping handles website analytics and newsletter subscriptions.">
+	<div class="column">
+		<h1>Privacy</h1>
+		<div class="prose">
+			<p>Last updated: December 31, 2026</p>
+			<p>{SITE_TITLE} is an independent blog by {CREDIT_NAME}. Here's how information is handled when you visit or subscribe.</p>
+
+			<h2>Visiting the site</h2>
+			<p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security. Read the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+			<p>Cloudflare Web Analytics measures visits and page performance to help improve the site. It does not use cookies or fingerprint individual visitors. Learn more in the <a href="https://developers.cloudflare.com/web-analytics/about/">Web Analytics documentation</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
+
+			<h2>Newsletter</h2>
+			<p>If you subscribe, your email address is sent to Buttondown to manage your subscription and send you new articles. Buttondown may collect delivery and engagement information, such as email opens or link clicks, depending on the newsletter settings. See the <a href="https://buttondown.com/legal/privacy">Buttondown privacy policy</a>.</p>
+			<p>You can unsubscribe using the link in any newsletter email.</p>
+
+			<h2>Questions or requests</h2>
+			<p>For questions about privacy or requests concerning your information, contact <a href={LINKEDIN_PROFILE}>{CREDIT_NAME} on LinkedIn</a>.</p>
+		</div>
+	</div>
+</Page>
+<style>
+	.column {
+		box-sizing: border-box;
+		max-width: 780px;
+		margin: 0 auto;
+		padding: 56px 24px 64px;
+	}
+	h1 {
+		margin: 0 0 24px;
+		font-size: clamp(32px, 5vw, 46px);
+		line-height: 1.12;
+	}
+	.prose > :first-child {
+		color: var(--muted);
+		font-size: 15px;
+	}
+	@media (max-width: 560px) {
+		.column {
+			padding: 36px 20px 48px;
+		}
+	}
+</style>
