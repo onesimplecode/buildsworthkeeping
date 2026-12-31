@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import Subscribe from '../components/Subscribe.astro';
-import { AI_DISCLOSURE, AUTHOR_ROLE, CREDIT_NAME } from '../consts';
+import { AI_DISCLOSURE, CREDIT_NAME } from '../consts';
 import { readingTime, recordId, topic } from '../utils/records';
 import { url } from '../utils/url';
 import '../styles/prose.css';
@@ -33,7 +33,7 @@ const sections = headings.filter(({ depth, slug }) => depth === 2 && slug !== 'f
 				<span>read: {readingTime(post)}</span>
 			</div>
 			<h1>{title}</h1>
-			<p class="byline">By <a href={url('/#author')}>{CREDIT_NAME}</a> · {AUTHOR_ROLE}</p>
+			<p class="byline">By <a href={url('/#author')}>{CREDIT_NAME}</a></p>
 			<div class="decision">
 				<p class="label">KEY TAKEAWAY</p>
 				<p class="idea">{decision}</p>
