@@ -28,6 +28,7 @@ export const LICENSE_NOTICE = {
 export const BUTTONDOWN_USERNAME: string = '';
 
 // Links in the site footer, before the RSS link.
-export const FOOTER_LINKS: { label: string; href: string }[] = [
-	{ label: 'github', href: 'https://github.com/onesimplecode' },
+export const FOOTER_LINKS: { label: string; href: string; icon: 'linkedin' | 'github' }[] = [
+	{ label: 'LinkedIn', href: LINKEDIN_PROFILE, icon: 'linkedin' },
+	{ label: 'GitHub', href: 'https://github.com/onesimplecode', icon: 'github' },
 ];
