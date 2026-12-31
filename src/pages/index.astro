@@ -1,28 +1,220 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { AI_DISCLOSURE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import RecordList from '../components/RecordList.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { AI_DISCLOSURE, BIO, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Page from '../layouts/Page.astro';
+import { getRecords, readingTime, recordId, topic } from '../utils/records';
+import { url } from '../utils/url';
+
+const [featured, ...others] = await getRecords();
+const keyFigure = featured?.data.keyFigure;
+const link = featured && url(`/blog/${featured.id}/`);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>{SITE_TITLE}</h1>
-			<p>{SITE_DESCRIPTION}</p>
-			<p class="ai-disclosure">{AI_DISCLOSURE}</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<Page title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<div class="home wide">
+		<section class="hero">
+			<div class="intro">
+				<p class="comment" aria-hidden="true">// context · decision · data · takeaway</p>
+				<h1>{SITE_DESCRIPTION}</h1>
+				<p class="bio" id="about">{BIO} {AI_DISCLOSURE}</p>
+			</div>
+			<Subscribe variant="card" />
+		</section>
+
+		{
+			featured && (
+				<article class="featured">
+					<div class="summary">
+						<p class="meta">
+							<span class="id">{recordId(featured)}</span>
+							{topic(featured) && ` · ${topic(featured)}`} · {readingTime(featured)}
+						</p>
+						<h2>
+							<a href={link}>{featured.data.title}</a>
+						</h2>
+						<p class="decision">
+							<span class="label">DECISION</span> {featured.data.decision}
+						</p>
+						<a class="read" href={link}>
+							Read the record<span class="sr-only">: {featured.data.title}</span>
+						</a>
+					</div>
+					{keyFigure && (
+						<div class="key-figure">
+							<p class="label">KEY FIGURE</p>
+							<p class="value">{keyFigure.value}</p>
+							<p class="meaning">
+								{keyFigure.meaning} Source: {keyFigure.source}
+							</p>
+						</div>
+					)}
+				</article>
+			)
+		}
+
+		{
+			others.length > 0 && (
+				<section>
+					<h2 class="list-heading">ALL RECORDS</h2>
+					<RecordList records={others} />
+				</section>
+			)
+		}
+
+		<Subscribe variant="band" />
+	</div>
+</Page>
 <style>
-	.ai-disclosure {
-		font-size: 0.875rem;
-		color: #4a5a6c;
+	.home {
+		padding-block: 64px 72px;
+	}
+	.home > :global(* + *) {
+		margin-top: 56px;
+	}
+	p,
+	h1,
+	h2 {
+		margin: 0;
+	}
+	.hero {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 40px;
+	}
+	.intro {
+		flex: 999 1 560px;
+		min-width: 0;
+	}
+	.intro > * + * {
+		margin-top: 16px;
+	}
+	.hero > :global(.signup) {
+		box-sizing: border-box;
+		flex: 1 1 300px;
+	}
+	.home > :global(.band) {
+		padding: 28px;
+	}
+	.home > :global(.band h2) {
+		font-size: 26px;
+	}
+	.comment {
+		color: var(--teal);
+		font-family: var(--font-mono);
+		font-size: 14px;
+	}
+	h1 {
+		max-width: 16.5em;
+		font-size: clamp(34px, 5.2vw, 50px);
+		line-height: 1.12;
+		text-wrap: balance;
+	}
+	.bio {
+		max-width: 46em;
+		color: var(--muted);
+		font-size: 18px;
+		line-height: 1.6;
+	}
+	.featured {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 28px;
+		padding: 28px;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--panel);
+	}
+	.summary {
+		flex: 999 1 460px;
+		min-width: 0;
+	}
+	.summary > * + * {
+		margin-top: 14px;
+	}
+	.meta {
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.id {
+		color: var(--teal);
+	}
+	.featured h2 {
+		font-size: clamp(26px, 3.4vw, 32px);
+		line-height: 1.2;
+	}
+	.featured h2 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+	.featured h2 a:hover {
+		text-decoration: underline;
+		text-decoration-color: var(--teal);
+		text-underline-offset: 5px;
+	}
+	.decision {
+		color: var(--ink-soft);
+		font-size: 17px;
+		line-height: 1.6;
+	}
+	.decision .label {
+		color: var(--amber);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	.read {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 600;
+	}
+	.key-figure {
+		box-sizing: border-box;
+		flex: 1 1 260px;
+		min-height: 180px;
+		padding: 20px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		background: var(--daylight);
+		color: var(--muted);
+	}
+	.key-figure .label {
+		font-family: var(--font-mono);
+		font-size: 12px;
+	}
+	.key-figure .value {
+		margin: 24px 0;
+		color: var(--amber);
+		font-family: var(--font-mono);
+		font-size: 40px;
+		font-weight: 500;
+		line-height: 1.1;
+	}
+	.key-figure .meaning {
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	.list-heading {
+		margin-bottom: 12px;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 14px;
+		font-weight: 500;
+	}
+	@media (max-width: 560px) {
+		.home {
+			padding-block: 40px 48px;
+		}
+		.home > :global(* + *) {
+			margin-top: 40px;
+		}
+		.comment {
+			font-size: 13px;
+		}
+		.featured {
+			padding: 20px;
+		}
 	}
 </style>

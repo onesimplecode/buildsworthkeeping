@@ -1,24 +1,59 @@
 ---
-import { CREDIT_NAME, LICENSE_NOTICE } from '../consts';
+import { CREDIT_NAME, FOOTER_LINKS, LICENSE_NOTICE } from '../consts';
+import { url } from '../utils/url';
 
 const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} {CREDIT_NAME}.
-	<p class="license-notice">
-		{LICENSE_NOTICE.before}<a href={LICENSE_NOTICE.url} rel="license">{LICENSE_NOTICE.name}</a>.
-	</p>
+	<div class="bar wide">
+		<div>
+			<p>&copy; {today.getFullYear()} {CREDIT_NAME}.</p>
+			<p>
+				{LICENSE_NOTICE.before}<a href={LICENSE_NOTICE.url} rel="license">{LICENSE_NOTICE.name}</a>.
+			</p>
+		</div>
+		<ul role="list">
+			{FOOTER_LINKS.map(({ label, href }) => (
+				<li><a href={href}>{label}</a></li>
+			))}
+			<li><a href={url('/rss.xml')}>rss</a></li>
+		</ul>
+	</div>
 </footer>
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 13px;
 	}
-	.license-notice {
-		margin: 0.5em 0 0 0;
-		font-size: 0.875rem;
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 24px;
+		padding-block: 24px 36px;
+	}
+	.bar > div {
+		flex: 0 1 auto;
+	}
+	p {
+		margin: 0;
+		line-height: 1.9;
+	}
+	ul {
+		display: flex;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li + li {
+		margin-left: 20px;
+	}
+	li a {
+		display: inline-block;
+		min-width: 24px;
+		line-height: 1.9;
 	}
 </style>
