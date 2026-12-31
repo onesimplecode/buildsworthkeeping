@@ -1,14 +1,14 @@
-import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { CREDIT_NAME, LICENSE_NOTICE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getRecords } from '../utils/records';
 import { url } from '../utils/url';
 
 export async function GET(context) {
-	const posts = await getCollection('blog');
+	const posts = await getRecords();
 	return rss({
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,
-		site: context.site,
+		site: new URL(url('/'), context.site),
 		items: posts.map((post) => ({
 			...post.data,
 			link: url(`/blog/${post.id}/`),

@@ -1,0 +1,124 @@
+---
+// The newsletter sign-up. It shows once BUTTONDOWN_USERNAME is set in src/consts.ts.
+// Keep it a plain form: Buttondown sometimes shows its own page to finish a sign-up.
+import { BUTTONDOWN_USERNAME } from '../consts';
+
+interface Props {
+	variant: 'card' | 'band';
+}
+
+const { variant } = Astro.props;
+const inputId = `email-${variant}`;
+---
+
+{
+	BUTTONDOWN_USERNAME && (
+		<section class:list={['signup', variant]} id={variant === 'band' ? 'subscribe' : undefined}>
+			{variant === 'band' && <h2>Get each new record by email</h2>}
+			<form
+				action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`}
+				method="post"
+			>
+				<label for={inputId} class={variant === 'band' ? 'sr-only' : undefined}>
+					{variant === 'band' ? 'Email address' : 'New records by email'}
+				</label>
+				<input
+					id={inputId}
+					type="email"
+					name="email"
+					placeholder="you@example.com"
+					autocomplete="email"
+					required
+				/>
+				<input type="hidden" name="embed" value="1" />
+				<button type="submit">Subscribe</button>
+				{variant === 'card' && <p>via Buttondown · unsubscribe anytime</p>}
+			</form>
+		</section>
+	)
+}
+<style>
+	.signup {
+		box-sizing: border-box;
+		min-width: 0;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+	}
+	form {
+		display: grid;
+		gap: 10px;
+		min-width: 0;
+	}
+	label {
+		font-size: 15px;
+		font-weight: 600;
+	}
+	input[type='email'] {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 48px;
+		padding: 0 12px;
+		border: 1px solid var(--line-input);
+		border-radius: 6px;
+		background: var(--panel);
+		color: var(--ink);
+		font: inherit;
+		font-size: 16px;
+	}
+	input::placeholder {
+		color: var(--muted);
+		opacity: 1;
+	}
+	button {
+		min-height: 48px;
+		padding: 0 22px;
+		border: 0;
+		border-radius: 6px;
+		background: var(--teal);
+		color: var(--panel);
+		font: inherit;
+		font-size: 16px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	button:hover {
+		background: var(--ink);
+	}
+	.card {
+		padding: 20px;
+		border-radius: 10px;
+		background: var(--panel);
+	}
+	.card p {
+		margin: 0;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 12px;
+	}
+	.band {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		align-items: center;
+		gap: 16px 20px;
+		padding: 24px;
+	}
+	.band h2 {
+		margin: 0;
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 1.25;
+	}
+	.band form {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	@media (max-width: 760px) {
+		.band {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 460px) {
+		.band form {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
