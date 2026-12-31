@@ -14,13 +14,13 @@ const inputId = `email-${variant}`;
 {
 	BUTTONDOWN_USERNAME && (
 		<section class:list={['signup', variant]} id={variant === 'band' ? 'subscribe' : undefined}>
-			{variant === 'band' && <h2>Get each new record by email</h2>}
+			{variant === 'band' && <h2>Get each new article by email</h2>}
 			<form
 				action={`https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`}
 				method="post"
 			>
 				<label for={inputId} class={variant === 'band' ? 'sr-only' : undefined}>
-					{variant === 'band' ? 'Email address' : 'New records by email'}
+					{variant === 'band' ? 'Email address' : 'New articles by email'}
 				</label>
 				<input
 					id={inputId}

@@ -1,7 +1,7 @@
 ---
 import RecordList from '../components/RecordList.astro';
 import Subscribe from '../components/Subscribe.astro';
-import { AI_DISCLOSURE, BIO, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { AI_DISCLOSURE, BIO_AFTER_NAME, CREDIT_NAME, LINKEDIN_PROFILE, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Page from '../layouts/Page.astro';
 import { getRecords, readingTime, recordId, topic } from '../utils/records';
 import { url } from '../utils/url';
@@ -17,7 +17,11 @@ const link = featured && url(`/blog/${featured.id}/`);
 			<div class="intro">
 				<h1>{SITE_TITLE}</h1>
 				<p class="tagline">{SITE_DESCRIPTION}</p>
-				<p class="bio">{BIO} {AI_DISCLOSURE}</p>
+				<div class="author" id="author">
+					<p class="bio"><strong>{CREDIT_NAME}</strong>{BIO_AFTER_NAME}</p>
+					<a class="profile" href={LINKEDIN_PROFILE}>{CREDIT_NAME} on LinkedIn</a>
+				</div>
+				<p class="disclosure">{AI_DISCLOSURE}</p>
 			</div>
 			<Subscribe variant="card" />
 		</section>
@@ -26,6 +30,7 @@ const link = featured && url(`/blog/${featured.id}/`);
 			featured && (
 				<article class="featured">
 					<div class="summary">
+						<p class="list-heading featured-label">Latest article</p>
 						<p class="meta">
 							<span class="id">{recordId(featured)}</span>
 							{topic(featured) && ` · ${topic(featured)}`} · {readingTime(featured)}
@@ -37,7 +42,7 @@ const link = featured && url(`/blog/${featured.id}/`);
 							<span class="label">DECISION</span> {featured.data.decision}
 						</p>
 						<a class="read" href={link}>
-							Read the record<span class="sr-only">: {featured.data.title}</span>
+							Read the article<span class="sr-only">: {featured.data.title}</span>
 						</a>
 					</div>
 					{keyFigure && (
@@ -56,8 +61,8 @@ const link = featured && url(`/blog/${featured.id}/`);
 		{
 			others.length > 0 && (
 				<section>
-					<h2 class="list-heading">ALL RECORDS</h2>
-					<RecordList records={others} />
+					<h2 class="list-heading">More articles</h2>
+					<RecordList records={others} details />
 				</section>
 			)
 		}
@@ -115,6 +120,27 @@ const link = featured && url(`/blog/${featured.id}/`);
 		color: var(--muted);
 		font-size: 18px;
 		line-height: 1.6;
+	}
+	.author {
+		scroll-margin-top: 24px;
+	}
+	.bio strong {
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.profile {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-size: 16px;
+		font-weight: 600;
+	}
+	.disclosure {
+		max-width: 56em;
+		color: var(--muted);
+		font-size: 14px;
+		line-height: 1.6;
+		margin-top: 4px;
 	}
 	.featured {
 		display: flex;
@@ -201,6 +227,14 @@ const link = featured && url(`/blog/${featured.id}/`);
 		font-family: var(--font-mono);
 		font-size: 14px;
 		font-weight: 500;
+		text-transform: uppercase;
+	}
+	.featured-label {
+		margin-bottom: 0;
+		color: var(--teal);
+	}
+	.summary > .featured-label + .meta {
+		margin-top: 6px;
 	}
 	@media (max-width: 560px) {
 		.home {

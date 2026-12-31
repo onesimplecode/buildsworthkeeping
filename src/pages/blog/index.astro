@@ -8,10 +8,10 @@ import { getRecords } from '../../utils/records';
 const records = await getRecords();
 ---
 
-<Page title={`All records | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+<Page title={`All articles | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<div class="list wide">
-		<h1>All records</h1>
-		{records.length > 0 ? <RecordList records={records} details /> : <p>No records yet.</p>}
+		<h1>All articles</h1>
+		{records.length > 0 ? <RecordList records={records} details /> : <p>No articles yet.</p>}
 		<Subscribe variant="band" />
 	</div>
 </Page>

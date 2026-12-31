@@ -14,7 +14,7 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 			<span class:list={{ 'sr-only': onHome }}>{SITE_TITLE}</span>
 		</a>
 		<nav aria-label="Main">
-			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Records</a>
+			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Articles</a>
 			{BUTTONDOWN_USERNAME && <a class="subscribe" href="#subscribe">Subscribe</a>}
 		</nav>
 	</div>
@@ -40,7 +40,7 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		font-size: 20px;
 		font-weight: 600;
 		text-decoration: none;
-		white-space: nowrap;
+		min-width: 0;
 	}
 	.badge {
 		padding: 4px 8px;
@@ -90,7 +90,7 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 	}
 	@media (max-width: 560px) {
 		.bar {
-			gap: 0;
+			gap: 4px 12px;
 			padding-block: 10px;
 		}
 		nav a:first-child {
