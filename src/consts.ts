@@ -17,7 +17,7 @@ export const AI_DISCLOSURE =
 	'Posts are researched and drafted with AI agents, then edited and approved by David Lin.';
 
 export const LICENSE_NOTICE = {
-	before: `Unless otherwise noted, posts by ${CREDIT_NAME} are licensed under `,
+	before: `Posts by ${CREDIT_NAME} are licensed under `,
 	name: 'CC BY-NC-SA 4.0',
 	url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
 };

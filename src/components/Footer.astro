@@ -1,18 +1,13 @@
 ---
-import { CREDIT_NAME, FOOTER_LINKS, LICENSE_NOTICE } from '../consts';
+import { FOOTER_LINKS, LICENSE_NOTICE } from '../consts';
 import { url } from '../utils/url';
-
-const today = new Date();
 ---
 
 <footer>
 	<div class="bar wide">
-		<div>
-			<p>&copy; {today.getFullYear()} {CREDIT_NAME}.</p>
-			<p>
-				{LICENSE_NOTICE.before}<a href={LICENSE_NOTICE.url} rel="license">{LICENSE_NOTICE.name}</a>.
-			</p>
-		</div>
+		<p>
+			{LICENSE_NOTICE.before}<a href={LICENSE_NOTICE.url} rel="license">{LICENSE_NOTICE.name}</a>.
+		</p>
 		<ul role="list">
 			{FOOTER_LINKS.map(({ label, href }) => (
 				<li><a href={href}>{label}</a></li>
@@ -35,12 +30,12 @@ const today = new Date();
 		gap: 8px 24px;
 		padding-block: 24px 36px;
 	}
-	.bar > div {
-		flex: 0 1 auto;
-	}
 	p {
 		margin: 0;
 		line-height: 1.9;
+	}
+	p a {
+		white-space: nowrap;
 	}
 	ul {
 		display: flex;
