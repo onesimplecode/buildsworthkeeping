@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 278" width="480" height="278" font-family="'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17">
+<rect width="480" height="278" fill="#fff"/>
+<text x="60" y="74" text-anchor="end" fill="#0F1620">Ink</text>
+<path d="M70 56h333.1a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H70z" fill="#0F766E"/>
+<text x="416.1" y="74" fill="#0F1620" font-weight="500">17.2</text>
+<text x="60" y="116" text-anchor="end" fill="#0F1620">Body</text>
+<path d="M70 98h239a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H70z" fill="#0F766E"/>
+<text x="322" y="116" fill="#0F1620" font-weight="500">12.4</text>
+<text x="60" y="158" text-anchor="end" fill="#0F1620">Muted</text>
+<path d="M70 140h127.3a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H70z" fill="#0F766E"/>
+<text x="210.3" y="158" fill="#0F1620" font-weight="500">6.7</text>
+<text x="60" y="200" text-anchor="end" fill="#0F1620">Teal</text>
+<path d="M70 182h97.9a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H70z" fill="#0F766E"/>
+<text x="180.9" y="200" fill="#0F1620" font-weight="500">5.2</text>
+<text x="60" y="242" text-anchor="end" fill="#0F1620">Amber</text>
+<path d="M70 224h90.1a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H70z" fill="#0F766E"/>
+<text x="173.1" y="242" fill="#0F1620" font-weight="500">4.8</text>
+<path d="M158.2 36V258" stroke="#fff" stroke-width="5"/>
+<path d="M158.2 36V258" stroke="#B45309" stroke-width="2"/>
+<text x="158.2" y="26" text-anchor="middle" fill="#0F1620">4.5 needed</text>
+</svg>

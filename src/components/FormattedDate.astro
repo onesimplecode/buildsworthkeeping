@@ -3,13 +3,8 @@ interface Props {
 	date: Date;
 }
 
-const { date } = Astro.props;
+// Post dates are calendar days, so read them in UTC. The build machine's time zone can't shift them.
+const day = Astro.props.date.toISOString().slice(0, 10);
 ---
 
-<time datetime={date.toISOString()}>
-	{date.toLocaleDateString('en-us', {
-		year: 'numeric',
-		month: 'short',
-		day: 'numeric',
-	})}
-</time>
+<time datetime={day}>{day}</time>

@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { readingTime, recordId, topic } from '../utils/records';
+import { url } from '../utils/url';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	records: CollectionEntry<'blog'>[];
+	details?: boolean; // adds the date and the summary
+}
+
+const { records, details = false } = Astro.props;
+---
+
+<ul role="list">
+	{
+		records.map((post) => (
+			<li>
+				<a href={url(`/blog/${post.id}/`)}>
+					<span class="id">{recordId(post)}</span>
+					<span class="title">
+						<span class="name">{post.data.title}</span>
+						{details && <span class="summary">{post.data.description}</span>}
+					</span>
+					<span class="meta">
+						{details && (
+							<>
+								<FormattedDate date={post.data.pubDate} /> ·{' '}
+							</>
+						)}
+						{topic(post) && `${topic(post)} · `}
+						{readingTime(post)}
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		border-bottom: 1px solid var(--line);
+		list-style: none;
+	}
+	a {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px 24px;
+		padding: 18px 0;
+		border-top: 1px solid var(--line);
+		color: var(--ink);
+		text-decoration: none;
+	}
+	a:hover .name {
+		text-decoration: underline;
+		text-decoration-color: var(--teal);
+		text-underline-offset: 4px;
+	}
+	.id {
+		flex: 0 0 96px;
+		color: var(--teal);
+		font-family: var(--font-mono);
+		font-size: 14px;
+	}
+	.title {
+		flex: 999 1 420px;
+		min-width: 0;
+		font-size: 19px;
+		font-weight: 500;
+		line-height: 1.35;
+	}
+	.summary {
+		display: block;
+		margin-top: 4px;
+		color: var(--muted);
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.5;
+	}
+	.meta {
+		flex: 1 1 240px;
+		color: var(--muted);
+		font-family: var(--font-mono);
+		font-size: 13px;
+	}
+	@media (max-width: 760px) {
+		a {
+			flex-direction: column;
+		}
+		.id,
+		.title,
+		.meta {
+			flex: none;
+		}
+	}
+</style>
