@@ -17,15 +17,10 @@
 	line-height: 1.4;
 }
 .prose h2 {
-	color: var(--teal);
-	font-family: var(--font-mono);
-	font-size: 15px;
-	font-weight: 500;
-}
-/* The ## shows on screen only. Screen readers skip it. */
-.prose h2::before {
-	content: '## ';
-	content: '## ' / '';
+	font-family: var(--font-sans);
+	font-size: clamp(24px, 3.2vw, 26px);
+	font-weight: 600;
+	scroll-margin-top: 24px;
 }
 .prose h3 {
 	font-size: 20px;
@@ -155,7 +150,7 @@
 	border-top-width: 1px;
 	border-radius: 10px 10px 0 0;
 	color: var(--teal);
-	font-size: 15px;
+	font-size: clamp(24px, 3.2vw, 26px);
 }
 .prose h2#try-this-week ~ :is(ul, ol):not(h2#try-this-week ~ h2 ~ *) {
 	padding-left: 46px;
@@ -171,7 +166,13 @@
 	line-height: 0;
 }
 .prose sup a {
-	padding: 0 2px;
+	box-sizing: border-box;
+	display: inline-block;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0 3px;
+	line-height: 24px;
+	text-align: center;
 	font-family: var(--font-mono);
 	font-size: 13px;
 	text-decoration: none;
@@ -184,10 +185,18 @@
 	font-size: 15px;
 	line-height: 1.6;
 }
+.prose .footnotes a[data-footnote-backref] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	min-height: 32px;
+}
 .prose .footnotes sup {
 	font-size: 11px;
 }
 .prose :target {
+	scroll-margin-top: 24px;
 	background: #eef6f5;
 }
 
@@ -198,6 +207,10 @@
 	.prose ul,
 	.prose ol {
 		font-size: 17px;
+	}
+	.prose .footnotes a[data-footnote-backref] {
+		min-width: 44px;
+		min-height: 44px;
 	}
 	/* A table too wide for the screen scrolls on its own. */
 	.prose table {
