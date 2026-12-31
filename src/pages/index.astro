@@ -15,8 +15,6 @@ const link = featured && url(`/blog/${featured.id}/`);
 	<div class="home wide">
 		<section class="hero">
 			<div class="intro">
-				<h1>{SITE_TITLE}</h1>
-				<p class="tagline">{SITE_DESCRIPTION}</p>
 				<div class="author" id="author">
 					<p class="bio"><strong><a href={LINKEDIN_PROFILE} aria-label={`${CREDIT_NAME} on LinkedIn`}>{CREDIT_NAME}</a></strong>{BIO_AFTER_NAME}</p>
 				</div>
@@ -71,21 +69,20 @@ const link = featured && url(`/blog/${featured.id}/`);
 </Page>
 <style>
 	.home {
-		padding-block: 64px 72px;
+		padding-block: 36px 72px;
 	}
 	.home > :global(* + *) {
-		margin-top: 56px;
+		margin-top: 36px;
 	}
 	p,
-	h1,
 	h2 {
 		margin: 0;
 	}
 	.hero {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: 40px;
+		align-items: center;
+		gap: 24px 40px;
 	}
 	.intro {
 		flex: 999 1 560px;
@@ -103,16 +100,6 @@ const link = featured && url(`/blog/${featured.id}/`);
 	}
 	.home > :global(.band h2) {
 		font-size: 26px;
-	}
-	h1 {
-		font-size: clamp(34px, 5.2vw, 50px);
-		line-height: 1.12;
-		text-wrap: balance;
-	}
-	.tagline {
-		font-size: clamp(20px, 2.8vw, 26px);
-		font-weight: 500;
-		line-height: 1.35;
 	}
 	.bio {
 		max-width: 46em;
@@ -226,12 +213,23 @@ const link = featured && url(`/blog/${featured.id}/`);
 	.summary > .featured-label + .meta {
 		margin-top: 6px;
 	}
+	@media (max-width: 850px) {
+		.home {
+			padding-top: 16px;
+		}
+		.hero {
+			gap: 32px 40px;
+		}
+	}
 	@media (max-width: 560px) {
 		.home {
-			padding-block: 40px 48px;
+			padding-block: 16px 48px;
 		}
 		.home > :global(* + *) {
 			margin-top: 40px;
+		}
+		.hero {
+			gap: 40px;
 		}
 		.featured {
 			padding: 20px;
