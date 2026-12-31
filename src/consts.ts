@@ -9,9 +9,10 @@ export const RECORD_PREFIX = 'BWK';
 
 export const CREDIT_NAME = 'David Lin';
 export const AUTHOR_ROLE = 'Engineering leader, Seattle';
+export const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/see-david-lin/';
 
-// The home page bio. AI_DISCLOSURE is added after it.
-export const BIO = `${CREDIT_NAME} is an engineering leader in Seattle with 20+ years of engineering experience. Each record takes one hard idea and shows the reasoning, the numbers and what to try next.`;
+// The home page bio, shown with the author's name emphasized.
+export const BIO_AFTER_NAME = ` is an engineering leader in Seattle with 20+ years of engineering experience. Each record takes one hard idea and shows the reasoning, the numbers and what to try next.`;
 
 export const AI_DISCLOSURE =
 	'Researched, sourced and drafted with AI. David Lin adds sources, edits and approves.';
