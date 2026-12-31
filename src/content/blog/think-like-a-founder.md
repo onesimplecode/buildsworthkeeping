@@ -11,9 +11,9 @@ tags:
   - product-management
   - engineering-leadership
 keyFigure:
-  value: "11 of 15"
-  meaning: "Notebooks with trained models used the same data to define and predict the outcome, and none of their authors noticed."
-  source: "Ma et al., October 2026 preprint (20 professionals; deliberately hard-to-verify task)."
+  value: "44%"
+  meaning: "Average share of Claude-assisted work that surveyed Anthropic staff said involved tasks they would not enjoy doing themselves."
+  source: "Anthropic, December 2025 (self-reported survey of 132 engineers and researchers; not a measure of time saved)."
 live: true
 ---
 
