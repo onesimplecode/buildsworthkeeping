@@ -22,5 +22,10 @@ interface Props {
 			<slot />
 		</main>
 		<Footer />
+		<!-- Cloudflare Web Analytics -->
+		{import.meta.env.PROD && (
+			<script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dc5211d55931417ba774f7fcc2a25bfb"}'></script>
+		)}
+		<!-- End Cloudflare Web Analytics -->
 	</body>
 </html>
