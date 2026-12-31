@@ -5,6 +5,7 @@ import { url } from '../utils/url';
 // The homepage presents the publication's masthead as its sole H1.
 const onHome = Astro.url.pathname === url('/');
 const onRecords = Astro.url.pathname.startsWith(url('/blog'));
+const subscribeHref = onHome || onRecords ? '#subscribe' : url('/#subscribe');
 ---
 
 <header class:list={{ 'home-masthead': onHome }}>
@@ -15,7 +16,7 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		</a>
 		<nav aria-label="Main">
 			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Articles</a>
-			{BUTTONDOWN_USERNAME && <a class="subscribe" href="#subscribe">Subscribe</a>}
+			{BUTTONDOWN_USERNAME && <a class="subscribe" href={subscribeHref}>Subscribe</a>}
 		</nav>
 		{onHome && (
 			<div class="wordmark">
