@@ -1,17 +1,22 @@
 ---
-import { BUTTONDOWN_USERNAME, SITE_TITLE } from '../consts';
+import { BUTTONDOWN_USERNAME, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { url } from '../utils/url';
 
-// The home page shows the name as its title, so the header there has the logo alone.
+// The homepage presents the publication's masthead as its sole H1.
 const onHome = Astro.url.pathname === url('/');
 const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 ---
 
-<header>
+<header class:list={{ 'home-masthead': onHome }}>
 	<div class="bar wide">
-		<a class="name" href={url('/')}>
-			<img class="brand-mark" src={url('/favicon.svg')} width="36" height="36" alt="" />
-			<span class:list={{ 'sr-only': onHome }}>{SITE_TITLE}</span>
+		<a class="name" href={url('/')} aria-label={SITE_TITLE}>
+			<img class="brand-mark" src={url('/favicon.svg')} width={onHome ? 64 : 36} height={onHome ? 64 : 36} alt="" />
+			{onHome ? (
+				<div class="wordmark">
+					<h1>{SITE_TITLE}</h1>
+					<p class="tagline">{SITE_DESCRIPTION}</p>
+				</div>
+			) : <span>{SITE_TITLE}</span>}
 		</a>
 		<nav aria-label="Main">
 			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Articles</a>
@@ -47,6 +52,34 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		width: 36px;
 		height: 36px;
 		flex: none;
+	}
+	.home-masthead .bar {
+		padding-block: 24px;
+		gap: 16px 24px;
+	}
+	.home-masthead .name {
+		flex: 1 1 auto;
+		gap: 16px;
+	}
+	.home-masthead .brand-mark {
+		width: 64px;
+		height: 64px;
+	}
+	.wordmark {
+		min-width: 0;
+	}
+	.wordmark h1 {
+		margin: 0;
+		font-size: clamp(28px, 4vw, 44px);
+		line-height: 1.12;
+		text-wrap: balance;
+	}
+	.tagline {
+		margin: 6px 0 0;
+		font-size: clamp(16px, 2vw, 21px);
+		line-height: 1.35;
+		font-weight: 500;
+		color: var(--ink-soft);
 	}
 	nav {
 		display: flex;
@@ -85,7 +118,28 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		color: var(--panel);
 		text-decoration: none;
 	}
+	@media (max-width: 800px) {
+		.home-masthead .name {
+			flex-basis: 100%;
+		}
+		.home-masthead .bar {
+			gap: 12px;
+		}
+		.home-masthead nav a:first-child {
+			padding-left: 0;
+		}
+	}
 	@media (max-width: 560px) {
+		.home-masthead .bar {
+			padding-block: 18px;
+		}
+		.home-masthead .name {
+			gap: 12px;
+		}
+		.home-masthead .brand-mark {
+			width: 48px;
+			height: 48px;
+		}
 		.bar {
 			gap: 4px 12px;
 			padding-block: 10px;
