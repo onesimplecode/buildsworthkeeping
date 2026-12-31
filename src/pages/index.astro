@@ -213,12 +213,23 @@ const link = featured && url(`/blog/${featured.id}/`);
 	.summary > .featured-label + .meta {
 		margin-top: 6px;
 	}
+	@media (max-width: 850px) {
+		.home {
+			padding-top: 16px;
+		}
+		.hero {
+			gap: 32px 40px;
+		}
+	}
 	@media (max-width: 560px) {
 		.home {
-			padding-block: 24px 48px;
+			padding-block: 16px 48px;
 		}
 		.home > :global(* + *) {
-			margin-top: 28px;
+			margin-top: 40px;
+		}
+		.hero {
+			gap: 40px;
 		}
 		.featured {
 			padding: 20px;

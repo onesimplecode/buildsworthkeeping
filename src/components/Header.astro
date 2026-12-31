@@ -11,17 +11,18 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 	<div class="bar wide">
 		<a class="name" href={url('/')} aria-label={SITE_TITLE}>
 			<img class="brand-mark" src={url('/favicon.svg')} width={onHome ? 64 : 36} height={onHome ? 64 : 36} alt="" />
-			{onHome ? (
-				<div class="wordmark">
-					<h1>{SITE_TITLE}</h1>
-					<p class="tagline">{SITE_DESCRIPTION}</p>
-				</div>
-			) : <span>{SITE_TITLE}</span>}
+			{!onHome && <span>{SITE_TITLE}</span>}
 		</a>
 		<nav aria-label="Main">
 			<a href={url('/blog/')} aria-current={onRecords ? 'true' : undefined}>Articles</a>
 			{BUTTONDOWN_USERNAME && <a class="subscribe" href="#subscribe">Subscribe</a>}
 		</nav>
+		{onHome && (
+			<div class="wordmark">
+				<h1>{SITE_TITLE}</h1>
+				<p class="tagline">{SITE_DESCRIPTION}</p>
+			</div>
+		)}
 	</div>
 </header>
 <style>
@@ -54,12 +55,21 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		flex: none;
 	}
 	.home-masthead .bar {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-areas: "brand wordmark navigation";
 		padding-block: 24px;
-		gap: 16px 24px;
+		gap: 16px;
 	}
 	.home-masthead .name {
-		flex: 1 1 auto;
-		gap: 16px;
+		grid-area: brand;
+	}
+	.home-masthead nav {
+		grid-area: navigation;
+		justify-self: end;
+	}
+	.home-masthead .wordmark {
+		grid-area: wordmark;
 	}
 	.home-masthead .brand-mark {
 		width: 64px;
@@ -118,27 +128,52 @@ const onRecords = Astro.url.pathname.startsWith(url('/blog'));
 		color: var(--panel);
 		text-decoration: none;
 	}
-	@media (max-width: 800px) {
-		.home-masthead .name {
-			flex-basis: 100%;
+	/* Tablet and phone keep the compact logo/navigation row; the one wordmark
+	   moves below it into the larger, editorial title treatment. */
+	@media (max-width: 850px) {
+		.home-masthead {
+			border-bottom: 0;
 		}
 		.home-masthead .bar {
-			gap: 12px;
+			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-areas:
+				"brand navigation"
+				"rule rule"
+				"wordmark wordmark";
+			gap: 0 12px;
+			padding-block: 18px 0;
 		}
-		.home-masthead nav a:first-child {
-			padding-left: 0;
+		.home-masthead .bar::after {
+			content: '';
+			grid-area: rule;
+			border-bottom: 1px solid var(--line);
+			margin: 18px -32px 0;
+		}
+		.home-masthead .brand-mark {
+			width: 36px;
+			height: 36px;
+		}
+		.home-masthead .wordmark {
+			padding-top: 48px;
+		}
+		.wordmark h1 {
+			font-size: clamp(34px, 5.2vw, 50px);
+		}
+		.tagline {
+			margin-top: 16px;
+			font-size: clamp(20px, 2.8vw, 26px);
+			color: var(--ink);
 		}
 	}
 	@media (max-width: 560px) {
 		.home-masthead .bar {
-			padding-block: 18px;
+			padding-block: 10px 0;
 		}
-		.home-masthead .name {
-			gap: 12px;
+		.home-masthead .bar::after {
+			margin: 10px -20px 0;
 		}
-		.home-masthead .brand-mark {
-			width: 48px;
-			height: 48px;
+		.home-masthead .wordmark {
+			padding-top: 40px;
 		}
 		.bar {
 			gap: 4px 12px;
