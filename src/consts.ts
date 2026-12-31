@@ -18,7 +18,7 @@ export const AI_DISCLOSURE =
 	'Researched, sourced and drafted with AI. David Lin adds sources, edits and approves.';
 
 export const LICENSE_NOTICE = {
-	before: `Posts by ${CREDIT_NAME} are licensed under `,
+	before: `${CREDIT_NAME}’s original contributions are licensed under `,
 	name: 'CC BY-NC-SA 4.0',
 	url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
 };
