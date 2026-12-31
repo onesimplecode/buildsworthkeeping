@@ -25,7 +25,7 @@ export const LICENSE_NOTICE = {
 
 // Buttondown username. While it is empty, the sign-up boxes and the Subscribe
 // button stay hidden, because a form without an account would not work.
-export const BUTTONDOWN_USERNAME: string = '';
+export const BUTTONDOWN_USERNAME: string = 'zencin';
 
 // Links in the site footer, before the RSS link.
 export const FOOTER_LINKS: { label: string; href: string; icon: 'linkedin' | 'github' }[] = [
