@@ -14,7 +14,7 @@ export const AUTHOR_ROLE = 'Engineering leader, Seattle';
 export const BIO = `${CREDIT_NAME} is an engineering leader in Seattle with 20+ years of engineering experience. Each record takes one hard idea and shows the reasoning, the numbers and what to try next.`;
 
 export const AI_DISCLOSURE =
-	'Posts are researched and drafted with AI agents, then edited and approved by David Lin.';
+	'Researched, sourced and drafted with AI. David Lin adds sources, edits and approves.';
 
 export const LICENSE_NOTICE = {
 	before: `Posts by ${CREDIT_NAME} are licensed under `,
